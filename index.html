@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#B4235F">
+<title>Anupriya's Citizenship Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --berry:#B4235F; --berry-dark:#7C1141; --berry-deep:#5A0C2E;
+  --rose:#F6C9DC; --rose-soft:#FBE4EE; --blush:#FDF3F7;
+  --ink:#3A0F26; --muted:#8A5C72;
+  --wattle:#E9A820; --leaf:#2E7D5B; --leaf-soft:#E3F2EA;
+  --bad:#C62828; --bad-soft:#FDE7E7;
+  --card:#FFFFFF; --radius:18px;
+  --shadow:0 2px 14px rgba(122,17,65,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--blush); color:var(--ink); line-height:1.55;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  min-height:100vh;
+}
+h1,h2,h3,.display{font-family:"Fraunces",Georgia,serif}
+header.app{
+  background:linear-gradient(135deg,var(--berry-dark),var(--berry));
+  color:#fff; padding:calc(14px + env(safe-area-inset-top)) 20px 16px;
+  position:sticky; top:0; z-index:20;
+}
+header.app h1{font-size:1.15rem;font-weight:700;letter-spacing:.2px}
+header.app .sub{font-size:.75rem;opacity:.85;margin-top:1px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 28px}
+.screen{display:none}
+.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card h2{font-size:1.25rem;color:var(--berry-dark);margin-bottom:8px;font-weight:900}
+.card h3{font-size:1rem;color:var(--berry-dark);margin-bottom:6px}
+.card p{font-size:.92rem}
+.muted{color:var(--muted);font-size:.85rem}
+
+.wdots{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
+.wdots span{width:7px;height:7px;border-radius:50%;background:var(--wattle);opacity:.85}
+.wdots span:nth-child(2){background:var(--berry)}
+.wdots span:nth-child(4){background:var(--berry)}
+
+.btn{
+  display:block;width:100%;border:none;border-radius:14px;
+  padding:15px 18px;font-size:1rem;font-weight:700;cursor:pointer;
+  text-align:center;text-decoration:none;font-family:inherit;
+  transition:transform .08s ease, box-shadow .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--berry);color:#fff;box-shadow:0 4px 14px rgba(180,35,95,.32)}
+.btn.gold{background:var(--wattle);color:#4A3100}
+.btn.ghost{background:var(--rose-soft);color:var(--berry-dark)}
+.btn.small{padding:11px 14px;font-size:.9rem;border-radius:12px}
+.btn + .btn{margin-top:10px}
+.btnrow{display:flex;gap:10px}
+.btnrow .btn{flex:1;margin-top:0}
+
+.pill{display:inline-block;background:var(--rose-soft);color:var(--berry-dark);
+  font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
+.pill.gold{background:#FCEFD2;color:#8A6100}
+
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:var(--rose-soft);border-radius:14px;padding:12px 8px;text-align:center}
+.stat .n{font-family:"Fraunces",serif;font-weight:900;font-size:1.4rem;color:var(--berry-dark)}
+.stat .l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+
+.rules{list-style:none;margin-top:10px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin-bottom:9px}
+.rules .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--berry);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;margin-top:1px}
+.rules li.gold .dot{background:var(--wattle);color:#4A3100}
+
+/* Study */
+.partcard{cursor:pointer}
+.partcard .top{display:flex;align-items:center;gap:12px}
+.partnum{font-family:"Fraunces",serif;font-weight:900;font-size:1.5rem;color:#fff;
+  background:var(--berry);width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.partcard.p4 .partnum{background:var(--wattle);color:#4A3100}
+.partcard .top h3{margin:0;font-size:1.02rem}
+.partcard .top .muted{font-size:.78rem}
+.chev{margin-left:auto;color:var(--berry);font-size:1.1rem;transition:transform .2s}
+.partcard.open .chev{transform:rotate(90deg)}
+.partbody{display:none;margin-top:14px;border-top:2px dotted var(--rose);padding-top:12px}
+.partcard.open .partbody{display:block}
+.fact{margin-bottom:12px}
+.fact h4{font-size:.85rem;color:var(--berry);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.fact ul{margin-left:18px;font-size:.9rem}
+.fact li{margin-bottom:4px}
+
+/* Flashcards */
+.flash{perspective:900px;cursor:pointer;margin-bottom:12px}
+.flashinner{position:relative;transition:transform .45s;transform-style:preserve-3d;min-height:120px}
+.flash.flipped .flashinner{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);
+  padding:18px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+.ffront{background:var(--card)}
+.fback{background:var(--berry);color:#fff;transform:rotateY(180deg)}
+.fface .term{font-family:"Fraunces",serif;font-weight:900;font-size:1.15rem;color:var(--berry-dark)}
+.fback .term{color:#fff}
+.fface .hint{font-size:.75rem;color:var(--muted);margin-top:6px}
+.fback .hint{color:rgba(255,255,255,.75)}
+.fback p{font-size:.9rem}
+
+/* Quiz */
+.qprog{height:8px;background:var(--rose-soft);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--berry),var(--wattle));border-radius:999px;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.8rem;color:var(--muted)}
+.question{font-family:"Fraunces",serif;font-weight:700;font-size:1.15rem;color:var(--berry-deep);margin-bottom:16px;line-height:1.4}
+.opt{
+  display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--rose);
+  border-radius:14px;padding:14px 16px;font-size:.95rem;font-family:inherit;color:var(--ink);
+  margin-bottom:10px;cursor:pointer;transition:border-color .15s, background .15s;
+}
+.opt:not(:disabled):active{border-color:var(--berry)}
+.opt.sel{border-color:var(--berry);background:var(--rose-soft)}
+.opt.correct{border-color:var(--leaf);background:var(--leaf-soft);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;opacity:1}
+.explain{border-left:4px solid var(--wattle);background:#FFF8EA;border-radius:0 12px 12px 0;
+  padding:12px 14px;font-size:.87rem;margin:12px 0;display:none}
+.explain.show{display:block;animation:fade .2s}
+.explain b{color:#8A6100}
+
+/* Results */
+.rings{display:flex;justify-content:center;gap:26px;margin:18px 0}
+.ringbox{text-align:center}
+.ring{width:110px;height:110px}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .bg{stroke:var(--rose-soft)}
+.ring .fg{stroke:var(--berry);transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .8s ease}
+.ring.gold .fg{stroke:var(--wattle)}
+.ringval{font-family:"Fraunces",serif;font-weight:900;font-size:1.2rem;fill:var(--berry-deep)}
+.ringbox .l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:4px}
+.verdict{text-align:center;padding:14px;border-radius:14px;font-weight:800;font-size:1.05rem;margin-bottom:14px}
+.verdict.pass{background:var(--leaf-soft);color:var(--leaf)}
+.verdict.fail{background:var(--bad-soft);color:var(--bad)}
+.review-item{border-top:2px dotted var(--rose);padding:12px 0;font-size:.88rem}
+.review-item .q{font-weight:700;color:var(--berry-deep)}
+.review-item .ya{color:var(--bad)}
+.review-item .ca{color:var(--leaf);font-weight:700}
+
+/* History */
+.hitem{display:flex;justify-content:space-between;align-items:center;border-top:2px dotted var(--rose);padding:11px 0;font-size:.88rem}
+.hitem:first-of-type{border-top:none}
+.badge{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.badge.pass{background:var(--leaf-soft);color:var(--leaf)}
+.badge.fail{background:var(--bad-soft);color:var(--bad)}
+
+/* Bottom nav */
+nav.tabs{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:#fff;border-top:1px solid var(--rose);
+  display:flex;justify-content:space-around;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+}
+nav.tabs button{
+  background:none;border:none;font-family:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:.66rem;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:12px;
+}
+nav.tabs button .ico{font-size:1.25rem;line-height:1}
+nav.tabs button.on{color:var(--berry)}
+nav.tabs button.on .ico{transform:scale(1.08)}
+
+a.link{color:var(--berry);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="app">
+  <h1>Citizenship Prep &middot; Anupriya</h1>
+  <div class="sub">Australian Citizenship: Our Common Bond</div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ HOME ============ -->
+<section id="scr-home" class="screen active">
+  <div class="card" style="background:linear-gradient(150deg,#fff, var(--rose-soft))">
+    <span class="pill">Welcome</span>
+    <h2 style="margin-top:8px">Hi Anupriya 🌸</h2>
+    <p>Everything you need for the Australian citizenship test — study notes, flashcards and realistic practice tests. All from the official <i>Our Common Bond</i> book.</p>
+    <div class="wdots"><span></span><span></span><span></span><span></span><span></span></div>
+    <button class="btn primary" onclick="startQuiz('mock')">Start a practice test</button>
+    <button class="btn gold" onclick="startQuiz('values')">Values drill (must get 5/5!)</button>
+  </div>
+
+  <div class="card">
+    <h3>How the real test works</h3>
+    <ul class="rules">
+      <li><span class="dot">20</span><span><b>20 multiple-choice questions</b>, randomly selected, in English on a computer.</span></li>
+      <li><span class="dot">75</span><span>You need a mark of at least <b>75% overall</b> (15 out of 20).</span></li>
+      <li class="gold"><span class="dot">5</span><span><b>All 5 Australian values questions must be correct</b> — one wrong values answer fails the whole test.</span></li>
+      <li><span class="dot">45</span><span>You'll have <b>45 minutes</b> — plenty of time, so read each question carefully.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Your progress</h3>
+    <div class="statgrid">
+      <div class="stat"><div class="n" id="st-attempts">0</div><div class="l">Tests taken</div></div>
+      <div class="stat"><div class="n" id="st-best">–</div><div class="l">Best score</div></div>
+      <div class="stat"><div class="n" id="st-values">–</div><div class="l">Values acc.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Official resources</h3>
+    <p class="muted" style="margin-bottom:10px">Use these alongside this portal:</p>
+    <a class="btn ghost small" href="https://citizenshippracticetest.homeaffairs.gov.au/" target="_blank" rel="noopener">Official Home Affairs practice test ↗</a>
+    <a class="btn ghost small" href="https://ameponline.homeaffairs.gov.au/course/index.php?categoryid=14" target="_blank" rel="noopener">AMEP Online citizenship course ↗</a>
+    <a class="btn ghost small" href="https://immi.homeaffairs.gov.au/citizenship/test-and-interview/our-common-bond" target="_blank" rel="noopener">Download Our Common Bond book ↗</a>
+  </div>
+</section>
+
+<!-- ============ STUDY ============ -->
+<section id="scr-study" class="screen">
+  <div class="card" style="padding:14px 18px">
+    <h2 style="margin:0">Study notes</h2>
+    <p class="muted">Tap a part to open its key facts. Part 4 is the most important — every values question comes from it.</p>
+  </div>
+  <div id="study-parts"></div>
+
+  <div class="card" style="padding:14px 18px">
+    <h2 style="margin:0">Glossary flashcards</h2>
+    <p class="muted">Tap a card to flip it.</p>
+  </div>
+  <div id="flashcards"></div>
+</section>
+
+<!-- ============ TEST MENU ============ -->
+<section id="scr-test" class="screen">
+  <div class="card">
+    <h2>Practice tests</h2>
+    <p class="muted" style="margin-bottom:12px">The mock test mirrors the real exam: 15 general + 5 values questions, answers revealed at the end.</p>
+    <button class="btn primary" onclick="startQuiz('mock')">Full mock test · 20 questions</button>
+  </div>
+  <div class="card">
+    <h3>Quick drills <span class="muted" style="font-weight:400">(instant feedback)</span></h3>
+    <button class="btn ghost small" onclick="startQuiz('p1')">Part 1 · Australia and its people</button>
+    <button class="btn ghost small" onclick="startQuiz('p2')">Part 2 · Democratic beliefs, rights &amp; liberties</button>
+    <button class="btn ghost small" onclick="startQuiz('p3')">Part 3 · Government and the law</button>
+    <button class="btn gold small" onclick="startQuiz('values')">Part 4 · Australian values ★</button>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="scr-quiz" class="screen">
+  <div class="card">
+    <div class="qmeta"><span id="q-count"></span><span id="q-tag" class="pill"></span></div>
+    <div class="qprog"><i id="q-bar" style="width:0%"></i></div>
+    <div class="question" id="q-text"></div>
+    <div id="q-opts"></div>
+    <div class="explain" id="q-explain"></div>
+    <button class="btn primary" id="q-next" style="display:none" onclick="nextQuestion()">Next</button>
+    <button class="btn ghost small" style="margin-top:10px" onclick="quitQuiz()">Exit quiz</button>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="scr-results" class="screen">
+  <div class="card">
+    <h2 style="text-align:center">Results</h2>
+    <div class="rings">
+      <div class="ringbox">
+        <svg class="ring" viewBox="0 0 110 110">
+          <circle class="bg" cx="55" cy="55" r="46"></circle>
+          <circle class="fg" id="ring-score" cx="55" cy="55" r="46"></circle>
+          <text class="ringval" x="55" y="61" text-anchor="middle" id="ring-score-t"></text>
+        </svg>
+        <div class="l">Overall</div>
+      </div>
+      <div class="ringbox" id="ring-values-box">
+        <svg class="ring gold" viewBox="0 0 110 110">
+          <circle class="bg" cx="55" cy="55" r="46"></circle>
+          <circle class="fg" id="ring-values" cx="55" cy="55" r="46"></circle>
+          <text class="ringval" x="55" y="61" text-anchor="middle" id="ring-values-t"></text>
+        </svg>
+        <div class="l">Values</div>
+      </div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div class="btnrow">
+      <button class="btn primary small" onclick="retrySame()">Try again</button>
+      <button class="btn ghost small" onclick="show('test')">Test menu</button>
+    </div>
+  </div>
+  <div class="card" id="review-card">
+    <h3>Review your answers</h3>
+    <div id="review-list"></div>
+  </div>
+</section>
+
+<!-- ============ PROGRESS ============ -->
+<section id="scr-progress" class="screen">
+  <div class="card">
+    <h2>Progress</h2>
+    <div class="statgrid">
+      <div class="stat"><div class="n" id="pg-attempts">0</div><div class="l">Tests taken</div></div>
+      <div class="stat"><div class="n" id="pg-best">–</div><div class="l">Best score</div></div>
+      <div class="stat"><div class="n" id="pg-streak">0</div><div class="l">Passes in a row</div></div>
+    </div>
+    <p class="muted" style="margin-top:12px">Aim for 3 mock-test passes in a row before booking the real test.</p>
+  </div>
+  <div class="card">
+    <h3>History</h3>
+    <div id="history"></div>
+    <button class="btn ghost small" style="margin-top:12px" onclick="clearHistory()">Clear history</button>
+  </div>
+</section>
+
+</div>
+
+<nav class="tabs">
+  <button id="tab-home" class="on" onclick="show('home')"><span class="ico">🏠</span>Home</button>
+  <button id="tab-study" onclick="show('study')"><span class="ico">📖</span>Study</button>
+  <button id="tab-test" onclick="show('test')"><span class="ico">✏️</span>Test</button>
+  <button id="tab-progress" onclick="show('progress')"><span class="ico">🌸</span>Progress</button>
+</nav>
+
+<script>
+/* ---------- Safe storage (works on GitHub Pages; falls back to memory) ---------- */
+const mem = {};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : (mem[k] ?? null); }catch(e){ return mem[k] ?? null; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+/* ---------- Question bank (p: 1–3 general, 4 = values) ---------- */
+const BANK = [
+// PART 1
+{p:1,q:"Who are Australia's first inhabitants?",o:["British settlers","Aboriginal and Torres Strait Islander peoples","Chinese migrants","European explorers"],a:1,e:"Aboriginal and Torres Strait Islander peoples have the oldest continuous cultures and traditions in the world."},
+{p:1,q:"Where are Torres Strait Islander people originally from?",o:["Tasmania","Islands between the northern tip of Queensland and Papua New Guinea","Islands off Western Australia","New Zealand"],a:1,e:"Torres Strait Islander people are from islands between the northern tip of Queensland and Papua New Guinea."},
+{p:1,q:"When did European settlement in Australia begin?",o:["1770","1788","1851","1901"],a:1,e:"European settlement began when the First Fleet arrived from Great Britain on 26 January 1788."},
+{p:1,q:"What was the 'First Fleet'?",o:["The first Royal Navy warships","The first 11 convict ships from Great Britain","The first fishing fleet","The first gold-mining expedition"],a:1,e:"The First Fleet was the group of 11 convict ships that arrived from Great Britain in 1788."},
+{p:1,q:"Who was the first Governor of the colony of New South Wales?",o:["Captain James Cook","Captain Arthur Phillip","Sir Edmund Barton","Sir Henry Parkes"],a:1,e:"Captain Arthur Phillip was the first Governor of New South Wales."},
+{p:1,q:"When did the gold rush begin in New South Wales and Victoria?",o:["1788","1830","1851","1901"],a:2,e:"A gold rush began in 1851; in 10 years Australia's population more than doubled."},
+{p:1,q:"Who were the first large group of migrants not from Europe?",o:["Indian people","Chinese people","American people","Japanese people"],a:1,e:"Chinese people arriving during the 1851 gold rush were the first large group of migrants not from Europe."},
+{p:1,q:"In what year were the separate colonies united into the Commonwealth of Australia?",o:["1851","1901","1945","1967"],a:1,e:"In 1901 the colonies were federated into the Commonwealth of Australia."},
+{p:1,q:"What happened at the 1967 Referendum?",o:["Women gained the right to vote","Aboriginal and Torres Strait Islander peoples were included in official population estimates","Australia became a republic","The national anthem was changed"],a:1,e:"After the 1967 Referendum, Aboriginal and Torres Strait Islander peoples were included in official estimates of the population."},
+{p:1,q:"What is Australia's national language?",o:["English","There is no national language","British English only","English and all Indigenous languages equally"],a:0,e:"English is the national language and part of the national identity. More than 100 Indigenous languages are also valued."},
+{p:1,q:"What is the capital city of Australia?",o:["Sydney","Melbourne","Canberra","Brisbane"],a:2,e:"Canberra, in the Australian Capital Territory, is the national capital."},
+{p:1,q:"What is the capital of Victoria?",o:["Geelong","Melbourne","Ballarat","Hobart"],a:1,e:"Melbourne is Victoria's capital city."},
+{p:1,q:"Which is the largest Australian state?",o:["Queensland","New South Wales","Western Australia","South Australia"],a:2,e:"Western Australia is the largest state; Queensland is the second largest."},
+{p:1,q:"Which is the smallest of the mainland states?",o:["Victoria","Tasmania","South Australia","ACT"],a:0,e:"Victoria is the smallest mainland state. Tasmania is the smallest state overall but is an island."},
+{p:1,q:"What separates Tasmania from the mainland?",o:["The Torres Strait","The Bass Strait","The Coral Sea","The Great Australian Bight"],a:1,e:"Tasmania is separated from the mainland by the Bass Strait."},
+{p:1,q:"What is the capital of the Northern Territory?",o:["Alice Springs","Darwin","Katherine","Perth"],a:1,e:"Darwin is the Northern Territory's capital city."},
+{p:1,q:"What is a Welcome to Country?",o:["A speech by the Prime Minister","A cultural practice by an Aboriginal or Torres Strait Islander custodian welcoming visitors to their traditional land","A citizenship ceremony","A government housekeeping announcement"],a:1,e:"A Welcome to Country is performed by an Aboriginal or Torres Strait Islander custodian of the local region, welcoming visitors to their traditional land."},
+{p:1,q:"Who can deliver an Acknowledgement of Country?",o:["Only Elders","Only government officials","Anyone","Only Traditional Custodians"],a:2,e:"Anyone can deliver an Acknowledgement of Country — often the Chair or MC at meetings and events."},
+{p:1,q:"When is Australia Day celebrated?",o:["1 January","26 January","25 April","1 July"],a:1,e:"Australia Day is 26 January — the anniversary of the First Fleet's arrival in 1788, and the biggest annual public holiday."},
+{p:1,q:"What is Anzac Day named after?",o:["A famous general","The Australian and New Zealand Army Corps","A battle in France","A navy ship"],a:1,e:"Anzac Day (25 April) is named after the Australian and New Zealand Army Corps, which landed at Gallipoli in 1915 during World War I."},
+{p:1,q:"What do we remember on Anzac Day?",o:["Federation of Australia","The sacrifice of all Australians who served and died in wars, conflicts and peacekeeping operations","The arrival of the First Fleet","The gold rush"],a:1,e:"Anzac Day is a solemn day of remembrance for those who served and died, commemorated on 25 April."},
+{p:1,q:"How many points does the Commonwealth Star on the Australian National Flag have?",o:["Five","Six","Seven","Eight"],a:2,e:"Seven points — one for each of the six states and one for the territories."},
+{p:1,q:"On the Australian Aboriginal Flag, what does the yellow circle represent?",o:["The land","The sun","Gold","Unity"],a:1,e:"The yellow circle represents the sun; the black top half represents Aboriginal peoples and the red bottom half the earth."},
+{p:1,q:"What does the blue panel in the centre of the Torres Strait Islander Flag represent?",o:["The sky","The sea","Peace","The islands"],a:1,e:"The blue panel represents the sea; green stripes are the land, and the white star's points are the island groups."},
+{p:1,q:"What is Australia's national flower?",o:["The waratah","The golden wattle","The kangaroo paw","The rose"],a:1,e:"The golden wattle is the national flower — its colours give Australia the national colours of green and gold."},
+{p:1,q:"What are Australia's national colours?",o:["Blue and white","Green and gold","Red, white and blue","Black, red and yellow"],a:1,e:"Green and gold — the colours of the golden wattle — are the national colours."},
+{p:1,q:"What is Australia's national gemstone?",o:["Diamond","Sapphire","Opal","Pearl"],a:2,e:"The opal is Australia's national gemstone. In Aboriginal legend, a rainbow touched the earth and created the opal's colours."},
+{p:1,q:"Which animals support the shield on the Commonwealth Coat of Arms?",o:["A kangaroo and an emu","A koala and a kangaroo","An emu and a kookaburra","A lion and a unicorn"],a:0,e:"A kangaroo and an emu — both native Australian animals — support the shield."},
+{p:1,q:"What is Australia's national anthem?",o:["Waltzing Matilda","Advance Australia Fair","God Save the King","I Am Australian"],a:1,e:"'Advance Australia Fair' is sung on occasions of national importance, including citizenship ceremonies."},
+// PART 2
+{p:2,q:"What is Australia's system of government?",o:["Absolute monarchy","Parliamentary democracy","Military government","One-party state"],a:1,e:"Australia is a parliamentary democracy — the power of government comes from the people, who vote for representatives."},
+{p:2,q:"In a parliamentary democracy, where does the power of the government come from?",o:["The King","The Prime Minister","The Australian people","The courts"],a:2,e:"Power comes from the Australian people, because citizens vote for people to represent them in parliament."},
+{p:2,q:"What does the Rule of Law mean?",o:["Police make the laws","No person, group or religious rule is above the law","Only citizens must obey the law","Judges are above the law"],a:1,e:"Everyone — including government, community and religious leaders, businesses and police — must obey Australia's laws."},
+{p:2,q:"How do Australians believe change should occur?",o:["Through violence if necessary","Through discussion, peaceful persuasion and the democratic process","Only through the courts","Through strikes only"],a:1,e:"Australians reject violence as a way to change a person's mind or the law."},
+{p:2,q:"Freedom of speech in Australia means people can:",o:["Say anything, including promoting violence","Say and write what they think and discuss ideas, so long as they obey the law","Criticise only foreign governments","Speak only in English"],a:1,e:"People can say and write what they think, criticise the government and protest peacefully — while at all times obeying Australian law."},
+{p:2,q:"What is freedom of association?",o:["The right to form and join associations to pursue common goals","The right to a passport","The right to free education","The right to housing"],a:0,e:"People are free to join (or not join) any legal organisation — political party, trade union, religious, cultural or social group."},
+{p:2,q:"Does Australia have an official national religion?",o:["Yes, Christianity","Yes, but only for public holidays","No — the government is secular","Yes, decided by each state"],a:2,e:"Australia has no official national religion. The government is secular and treats all citizens equally, whatever their beliefs."},
+{p:2,q:"If an Australian law conflicts with a religious practice, what happens?",o:["The religious practice prevails","Australian law prevails","A court decides case by case","The person can choose"],a:1,e:"Where there is a conflict between an Australian law and a religious practice, Australian law prevails."},
+{p:2,q:"Which of these is a responsibility of Australian citizens?",o:["Voting in federal and state or territory elections and referenda","Owning property","Attending church","Joining a political party"],a:0,e:"Responsibilities: obey the law, vote, defend Australia should the need arise, and serve on a jury if called."},
+{p:2,q:"Which of these is a privilege of Australian citizenship?",o:["Free housing","Applying for an Australian passport and re-entering Australia freely","Never paying tax","Guaranteed employment"],a:1,e:"Privileges include an Australian passport, consular assistance overseas, applying for APS/ADF jobs, seeking election, and citizenship by descent for children born overseas."},
+{p:2,q:"From what age is voting compulsory for Australian citizens?",o:["16","18","21","25"],a:1,e:"Australian citizens aged 18 years or over must enrol and vote in federal and state or territory elections."},
+{p:2,q:"What is a referendum?",o:["A general election","A vote to change the Australian Constitution","A local council vote","A parliamentary debate"],a:1,e:"A referendum is a vote by all voters on a proposed change to the Australian Constitution."},
+{p:2,q:"What is the role of a jury?",o:["To decide the penalty","To listen to the evidence and decide if a person is guilty or not guilty","To advise the government","To appoint judges"],a:1,e:"A jury is a group of ordinary Australians who listen to evidence in a court case and decide if a person is guilty or not guilty."},
+{p:2,q:"Who can be called to serve on a jury?",o:["Only lawyers","Australian citizens on the electoral roll","Only public servants","Anyone living in Australia"],a:1,e:"Australian citizens aged 18+ who are on the electoral roll can be called for jury service."},
+{p:2,q:"Which agency collects income tax in Australia?",o:["Services Australia","The Reserve Bank","The Australian Taxation Office (ATO)","The AEC"],a:2,e:"The ATO collects tax, which funds services like healthcare, education, defence, roads and social security."},
+{p:2,q:"Is service in the Australian Defence Force compulsory?",o:["Yes, for all citizens","Yes, for men only","No, it is voluntary, but citizens should defend Australia should the need arise","Only during elections"],a:2,e:"ADF service is voluntary, but defending Australia should the need arise is a responsibility of citizenship."},
+// PART 3
+{p:3,q:"Which agency conducts federal elections and maintains the electoral roll?",o:["The Australian Federal Police","The Australian Electoral Commission (AEC)","Services Australia","The High Court"],a:1,e:"The AEC is independent — political parties and people in government cannot influence its decisions."},
+{p:3,q:"What is a secret ballot?",o:["Voting done by government officials","A system where people vote privately so no one can pressure them","Voting by phone","A vote held in secret locations"],a:1,e:"In a secret ballot, no one is allowed to know whom you voted for unless you choose to tell them."},
+{p:3,q:"What can happen if you don't vote in an election without a good reason?",o:["Nothing","You may have to pay a fine","You lose citizenship","You go to jail"],a:1,e:"Voting is compulsory; failing to vote without a good reason can mean a fine."},
+{p:3,q:"On what date did the Australian Constitution come into effect?",o:["26 January 1788","1 January 1901","25 April 1915","1 January 1945"],a:1,e:"On 1 January 1901, the Constitution came into effect and the colonies became the Commonwealth of Australia."},
+{p:3,q:"What is the Australian Constitution?",o:["A list of citizenship values","The legal document that sets out the basic rules for the government of Australia","A treaty with Britain","The national anthem's lyrics"],a:1,e:"The Commonwealth of Australia Constitution Act 1900 sets out the basic rules for governing Australia."},
+{p:3,q:"How can the Australian people change the Constitution?",o:["By petition","By voting in a referendum","Through the High Court","Parliament alone can change it"],a:1,e:"Only a referendum can change the Constitution — for example, the 1967 Referendum."},
+{p:3,q:"What is a 'double majority' in a referendum?",o:["Two referenda in a row","A majority of voters in a majority of states AND a majority of voters nationally","Two-thirds of parliament","A majority in both houses"],a:1,e:"Both the majority of voters in a majority of states and a majority of voters across the nation must vote for the change."},
+{p:3,q:"Which are the three powers set out in the Constitution?",o:["Federal, state and local","Legislative, executive and judicial","King, PM and Governor-General","Police, courts and parliament"],a:1,e:"Power is divided between legislative (parliament), executive (PM, ministers, Governor-General) and judicial (judges) to stop one group holding all power."},
+{p:3,q:"What is legislative power?",o:["The power to make laws","The power to enforce laws","The power to interpret laws","The power to tax"],a:0,e:"Legislative power is the power to make and change laws — held by Parliament."},
+{p:3,q:"What is executive power?",o:["The power to make laws","The power to put the laws into practice","The power to interpret laws","The power to run elections"],a:1,e:"Executive power puts laws into practice. The Executive includes the Prime Minister, ministers and the Governor-General."},
+{p:3,q:"Who is Australia's Head of State?",o:["The Prime Minister","The Governor-General","The King of Australia, His Majesty King Charles III","The Chief Justice"],a:2,e:"The King of Australia is Head of State. His powers are delegated to the Governor-General because the King does not live in Australia."},
+{p:3,q:"Who is the King's representative in Australia?",o:["The Prime Minister","The Governor-General","The Premier","The Speaker"],a:1,e:"The Governor-General is appointed by the King on the advice of the Prime Minister and acts independently of all political parties."},
+{p:3,q:"Who represents the King in each Australian state?",o:["A Governor","A Premier","A Senator","A Chief Minister"],a:0,e:"Each state has a Governor with a role similar to the Governor-General's."},
+{p:3,q:"What does 'constitutional monarchy' mean?",o:["The King rules directly","The King is Head of State but must act in accordance with the Constitution","There is no monarch","Parliament elects the King"],a:1,e:"Australia is a constitutional monarchy — the King is Head of State but has to act in accordance with the Constitution."},
+{p:3,q:"What is 'Royal Assent'?",o:["The King's speech to parliament","The Governor-General signing a Bill passed by parliament so it becomes law","A royal visit","Approval of the Prime Minister"],a:1,e:"The Governor-General signs Bills passed by the Australian Parliament into law — this is Royal Assent."},
+{p:3,q:"What are the two houses of the Australian Parliament?",o:["Cabinet and Ministry","The House of Representatives and the Senate","The Upper Court and Lower Court","Parliament and Council"],a:1,e:"The Australian Parliament has the House of Representatives and the Senate."},
+{p:3,q:"What is another name for the House of Representatives?",o:["The States' House","The Lower House or People's House","The House of Review","The Cabinet"],a:1,e:"The House of Representatives is also called the Lower House or the People's House. It has over 150 members."},
+{p:3,q:"How many senators are there in total?",o:["76","100","150","226"],a:0,e:"There are 76 senators — 12 from each state and 2 each from the ACT and Northern Territory."},
+{p:3,q:"How many senators does each state elect?",o:["2","6","12","25"],a:2,e:"Each state elects 12 senators regardless of size or population; each mainland territory elects 2."},
+{p:3,q:"Who is the leader of a state government?",o:["The Chief Minister","The Premier","The Governor","The Mayor"],a:1,e:"A Premier leads a state government; a Chief Minister leads a territory government."},
+{p:3,q:"Who is the leader of a local council?",o:["A Premier","A Senator","A Mayor or Shire President","A Governor"],a:2,e:"The Mayor or Shire President leads a local government; councillors are elected members."},
+{p:3,q:"Which level of government is responsible for immigration and citizenship?",o:["Local government","State government","The Australian (federal) Government","All levels equally"],a:2,e:"The Australian Government handles taxation, defence, immigration and citizenship, foreign affairs, social security and more."},
+{p:3,q:"Which level of government is primarily responsible for hospitals, schools and police?",o:["Federal government","State and territory governments","Local councils","The United Nations"],a:1,e:"State and territory governments are primarily responsible for hospitals, schools, roads and railways, police and ambulance services, and public transport."},
+{p:3,q:"Rubbish collection and local roads are the responsibility of which level of government?",o:["Federal","State","Local government","The AEC"],a:2,e:"Local governments handle street signs, local roads, drains, parks, rubbish collection, libraries and building permits."},
+{p:3,q:"How is the Australian Government generally formed after a federal election?",o:["The King chooses the government","By the party or coalition with a majority of members in the House of Representatives","By the Senate","By the High Court"],a:1,e:"The party or coalition with the majority in the House of Representatives forms government; its leader becomes Prime Minister."},
+{p:3,q:"What is the Opposition?",o:["The party that refuses to vote","The party or coalition with the second largest number of members in the House of Representatives","The Senate","Independent members"],a:1,e:"The second-largest party or coalition in the House of Representatives forms the Opposition, led by the Leader of the Opposition."},
+{p:3,q:"What is the Cabinet?",o:["The parliament's building","The key decision-making body of government, made up of ministers with the most important portfolios","The King's advisors","The High Court judges"],a:1,e:"Ministers with the most important portfolios make up the Cabinet — the key decision-making body of government."},
+{p:3,q:"What is a 'Bill'?",o:["A tax invoice","A proposal to introduce a new law or change an existing one","A court judgment","A referendum question"],a:1,e:"A Bill is a proposed law. Both houses debate and vote on it; if passed, the Governor-General gives Royal Assent."},
+{p:3,q:"In Australia's court system, a person is considered:",o:["Guilty until proven innocent","Innocent until proven guilty in a court","Guilty if arrested","Guilty if charged"],a:1,e:"People are considered innocent until found guilty in court, and everyone has the right to be represented by a lawyer."},
+{p:3,q:"In a criminal trial, who decides the penalty if the jury finds a person guilty?",o:["The jury","The judge","The police","The government"],a:1,e:"The jury decides guilt; the judge decides the penalty."},
+{p:3,q:"Are courts and judges independent of the government?",o:["No, the government directs them","Yes — no one can tell them what to decide","Only the High Court is independent","Only during elections"],a:1,e:"Courts and judges are independent. The government cannot take judges' jobs away for disagreeing with their decisions."},
+{p:3,q:"What is the name of Australia's national police force?",o:["The Royal Australian Police","The Australian Federal Police (AFP)","The National Guard","Border Force"],a:1,e:"The AFP investigates crimes against federal laws and does general police work in the ACT."},
+{p:3,q:"Is it a crime to offer a bribe to a police officer?",o:["No","Only if accepted","Yes — even offering a bribe is a crime","Only for large amounts"],a:2,e:"In Australia it is a serious crime to bribe the police — even offering a bribe is a crime."},
+{p:3,q:"Is not knowing the law an excuse for breaking it?",o:["Yes, for new migrants","Yes, for the first year","No — not knowing the law is no excuse","Only for minor laws"],a:2,e:"If you break a law you did not know about, you can still be charged — not knowing the law is no excuse."},
+{p:3,q:"Which of these is true about driving in Australia?",o:["Seatbelts are optional in the back seat","You need a local driver's licence and the car must be registered","Mobile phones may be used while driving","Children don't need car seats"],a:1,e:"You must have a local licence and a registered car; everyone wears seatbelts, children need approved car seats, and hand-held mobiles while driving are illegal."},
+// PART 4 — VALUES
+{p:4,q:"Australian values are based on:",o:["Wealth, power, status and tradition","Freedom, respect, fairness and equality of opportunity","Religion, family, business and sport","Strength, loyalty, obedience and duty"],a:1,e:"Values based on freedom, respect, fairness and equality of opportunity keep Australia secure, prosperous and peaceful."},
+{p:4,q:"Should people in Australia follow the law even if no one is watching?",o:["Only in public","Yes — everybody should obey the law at all times","Only police must","Only for serious laws"],a:1,e:"Under the Rule of Law, everybody should obey the law and not break it at any time — even if no one is watching."},
+{p:4,q:"Do Australian laws apply to people regardless of their background or culture?",o:["No, cultural rules can override the law","Yes — regardless of background or culture, you must follow Australian laws","Only to citizens","Only in public places"],a:1,e:"Australian laws apply to all people in Australia, regardless of background or culture."},
+{p:4,q:"Why is voting compulsory in Australia?",o:["To raise money from fines","It shows the importance of participating in elections","To keep the AEC busy","It is not compulsory"],a:1,e:"Compulsory voting shows the importance of participating in elections — citizens are involved in how the country is governed."},
+{p:4,q:"Are Australians allowed to peacefully protest against government actions?",o:["No, never","Yes — tolerance of peaceful public protest is an essential part of democracy","Only with the PM's permission","Only on Australia Day"],a:1,e:"Peaceful protest within the law is an essential part of democracy. Protests must not injure people or damage property."},
+{p:4,q:"Is it ever acceptable to promote violence against a person or group because of their culture, ethnicity or religion?",o:["Yes, if provoked","Yes, if it's online only","No — it is never acceptable; it is against Australian values and law","Only in self-defence"],a:2,e:"Promoting violence against another person or group is never acceptable — it is against Australian values and the law."},
+{p:4,q:"Can a person be forced to join an organisation, such as a political party or trade union?",o:["Yes, employers can require it","No — individuals cannot be compelled to join or forced to leave","Yes, for unions only","Yes, if the family requires it"],a:1,e:"Freedom of association means people join or leave legal organisations voluntarily."},
+{p:4,q:"What legal status do religious laws have in Australia?",o:["They override state laws","They have no legal status — Australian law must be followed by everyone","They apply within religious communities","Equal status with Australian law"],a:1,e:"Religious laws have no legal status in Australia. Australian law must be followed even where it differs from religious laws."},
+{p:4,q:"What is the legal position of polygamy and forced marriage in Australia?",o:["Legal if part of a religion","Legal with consent","They are against the law and can result in severe penalties, including imprisonment","Legal in some states"],a:2,e:"Polygamy and forced marriage are against the law in Australia, with severe legal penalties."},
+{p:4,q:"Under Australian law, can two people of the same sex marry each other?",o:["No","Yes — including marriage between two men or two women","Only overseas","Only in some states"],a:1,e:"Under Australian law, two people can marry each other, including two men or two women."},
+{p:4,q:"In Australia, can a woman get a job ahead of a man?",o:["No, men have priority","Yes — it is her right if she has better qualifications and skills","Only in certain industries","Only with special permission"],a:1,e:"It is a right for a woman to get a job ahead of a man if she has better qualifications and skills. Gender discrimination is against the law."},
+{p:4,q:"What is the status of physical violence against a spouse or partner?",o:["A private family matter","Never acceptable — it is a criminal offence in Australia","Acceptable within marriage","Only illegal if reported"],a:1,e:"Physical violence against a spouse or partner is never acceptable and is a criminal offence, whether committed by a man or a woman."},
+{p:4,q:"Is divorce acceptable in Australia?",o:["No","Yes — either a husband or wife may apply for a divorce, even if the other spouse wishes to continue the marriage","Only with both spouses' agreement","Only for citizens"],a:1,e:"Divorce is acceptable. Either spouse may apply to the courts, even if the other wishes to continue the marriage."},
+{p:4,q:"What does a 'fair go' mean?",o:["Everyone earns the same salary","Everyone, regardless of background, has an equal opportunity to achieve success in life","Free education for all","Guaranteed jobs"],a:1,e:"A 'fair go' means what someone achieves should result from their hard work and talents — not gender, wealth or ethnicity."},
+{p:4,q:"When an organisation fills a job, the law supports selecting:",o:["The oldest applicant","A relative of the manager","The person with the best skills and experience for the job","The wealthiest applicant"],a:2,e:"Jobs should go to the person with the best skills and experience — not based on gender, wealth or ethnicity."},
+{p:4,q:"What does mutual respect and tolerance mean?",o:["Agreeing with everyone","Listening to others and respecting their views and opinions, even when they differ from your own","Avoiding disagreement","Staying silent"],a:1,e:"It means listening to others and respecting their views even when they are different from your own; people should be tolerant where they disagree."},
+{p:4,q:"What is the age of sexual consent in Australia?",o:["14 or 15","16 or 17, depending on the state or territory","18 everywhere","21 everywhere"],a:1,e:"Very strict laws set the age of consent at 16 or 17 depending on the state or territory."},
+{p:4,q:"Should you obey a lawful request from the police?",o:["Only if you agree with it","Yes — the lawful actions of the police should be supported","Only if a lawyer is present","No"],a:1,e:"You should obey a lawful request from the police, because all Australians commit to following the law."},
+{p:4,q:"What is Australia's position on racism?",o:["It's a personal choice","Racism has no place in Australia","It's only illegal at sporting events","It's tolerated online"],a:1,e:"Racism has no place in Australia — including racially offensive material online, in publications, in public places or at sporting events."},
+{p:4,q:"Where can incidents of racism be reported?",o:["Nowhere — it's not illegal","To the police, and complaints can be made to the Australian Human Rights Commission","Only to the Prime Minister","To the ATO"],a:1,e:"Racism is against the law and should be reported to the police; complaints can also go to the Australian Human Rights Commission."},
+{p:4,q:"Should people living in Australia make an effort to learn English?",o:["No, it doesn't matter","Yes — English is the national language and an important unifying element of society","Only children should","Only for citizens"],a:1,e:"People should make an effort to learn English — it helps with education, jobs and integration. Citizenship applicants must undertake reasonable efforts to learn it."},
+{p:4,q:"What is 'mateship'?",o:["A sailing tradition","Helping and receiving help from others, especially in difficult times","A political party","A sports team"],a:1,e:"Mateship means Australians help each other in times of need — like taking a meal to an elderly neighbour or volunteering."},
+{p:4,q:"If you suspect someone is planning to commit a serious crime, what should you do?",o:["Ignore it","Report it to Australian government authorities as soon as possible","Confront them yourself","Post about it online"],a:1,e:"Reporting suspected serious crimes to authorities helps protect the safety of the community. Child abuse should be reported to the police."},
+{p:4,q:"Is online (cyber) abuse accepted in Australia?",o:["Yes, the internet is unregulated","No — and many forms of cyber abuse are illegal","Only if anonymous","Only between adults"],a:1,e:"Online abuse — like sharing intimate images without consent, online stalking, or racial abuse online — is not accepted and many forms are illegal."},
+{p:4,q:"Can Australian citizens hold citizenship of another country?",o:["Never","Yes, if the laws of the other country allow — but they must still follow all Australian laws in Australia","Only for children","Only European countries"],a:1,e:"Dual or multiple citizenship is allowed if the other country's laws allow, but Australian laws must always be followed in Australia — and some even overseas."},
+{p:4,q:"Would using social media to share official government secrets be acceptable?",o:["Yes, it's free speech","No — it would undermine Australia's interests and security","Yes, if the secrets are old","Only journalists can"],a:1,e:"Australian society is based on shared obligations not to undermine Australia's interests and security."},
+{p:4,q:"What is expected of everyone living in Australia regarding self-support?",o:["The government supports everyone fully","Everyone has a responsibility to try to support themselves and their families when able to do so","Only citizens must work","Support is optional"],a:1,e:"Australians expect everyone to participate in society, contribute to the community, and try to support themselves and their families when able."},
+{p:4,q:"Which of these is an example of domestic and family violence?",o:["A peaceful disagreement","Behaviour or threats that aim to control a partner by causing fear or threatening their safety","Asking a partner about finances","Disagreeing about parenting"],a:1,e:"Domestic and family violence includes controlling behaviour, threats, hitting, isolating a family member, or threatening children or pets — it is against the law."}
+];
+
+/* ---------- Study content ---------- */
+const STUDY = [
+{n:1,t:"Australia and its people",s:"History, states, traditions & symbols",f:[
+ ["Key dates",["1788 — First Fleet (11 convict ships) arrives, 26 January. First Governor: Captain Arthur Phillip","1851 — Gold rush begins in NSW & Victoria; Chinese migrants are the first large non-European group","1901 — Colonies federate into the Commonwealth of Australia","1967 — Referendum: Aboriginal & Torres Strait Islander peoples included in official population estimates"]],
+ ["First Australians",["Aboriginal peoples: mainland Australia & Tasmania — oldest continuous cultures in the world","Torres Strait Islander peoples: islands between Queensland's northern tip and Papua New Guinea","More than 100 distinct Indigenous languages are valued alongside English (the national language)"]],
+ ["States & capitals",["NSW–Sydney · Vic–Melbourne · Qld–Brisbane · WA–Perth · SA–Adelaide · Tas–Hobart","Territories: ACT–Canberra (national capital) · NT–Darwin","WA = largest state · Qld = 2nd largest · Vic = smallest mainland state · Tas = smallest state (Bass Strait separates it)"]],
+ ["Traditions & important days",["Welcome to Country: performed by an Aboriginal/Torres Strait Islander custodian of the local region","Acknowledgement of Country: can be delivered by anyone","Australia Day: 26 January (First Fleet anniversary, biggest public holiday, Australian of the Year announced)","Anzac Day: 25 April — Australian & New Zealand Army Corps landed at Gallipoli in 1915"]],
+ ["Flags & symbols",["National Flag: Union Jack + 7-point Commonwealth Star (6 states + territories) + Southern Cross","Aboriginal Flag: black = Aboriginal peoples, red = the earth, yellow circle = the sun","Torres Strait Islander Flag: green = land, blue = sea, white star = island groups, white = peace","National flower: golden wattle · Colours: green & gold · Gemstone: opal · Anthem: Advance Australia Fair","Coat of Arms: shield (6 states & federation) held by a kangaroo and an emu"]]
+]},
+{n:2,t:"Democratic beliefs, rights & liberties",s:"Beliefs, freedoms, equalities & citizenship",f:[
+ ["Democratic beliefs",["Parliamentary democracy — power comes from the people through elections","Rule of Law — no person, group or religious rule is above the law","Living peacefully — change through discussion and the democratic process, never violence","Respect for all individuals regardless of background"]],
+ ["Freedoms",["Speech & expression — say/write what you think, within the law","Association — join or leave any legal organisation voluntarily","Religion — no official national religion; government is secular; Australian law prevails over religious practice"]],
+ ["Responsibilities (what you give)",["Obey the laws of Australia","Vote in federal and state/territory elections and referenda (18+, compulsory)","Defend Australia should the need arise","Serve on a jury if called (citizens on the electoral roll)"]],
+ ["Privileges (what you receive)",["Vote · Apply for an Australian passport & re-enter freely","Apply for jobs in the Australian Public Service or Defence Force","Seek election to parliament (18+, not a dual citizen)","Consular assistance overseas · Children born overseas can become citizens by descent"]]
+]},
+{n:3,t:"Government and the law",s:"Constitution, parliament, courts & police",f:[
+ ["Voting & the Constitution",["AEC: independent body running federal elections & the electoral roll · Secret ballot · Fine for not voting","Constitution: came into effect 1 January 1901 — the basic rules for government","Changed only by referendum with a double majority (majority of voters in a majority of states + national majority)","1967 referendum: over 90% voted Yes to count Aboriginal peoples in the Census"]],
+ ["Three powers (separation of power)",["Legislative — Parliament makes and changes laws","Executive — PM, ministers & Governor-General put laws into practice","Judicial — judges/courts interpret and apply the law, independent of government"]],
+ ["Leaders",["Head of State: the King of Australia (King Charles III) — constitutional monarchy","Governor-General: King's representative; gives Royal Assent, Commander-in-Chief","Governor (state) · Premier (state) · Chief Minister (territory) · PM leads the Australian Government · Mayor/Shire President (local)"]],
+ ["Parliament",["House of Representatives ('Lower/People's House'): 150+ MPs representing electorates","Senate ('Upper House/States' House'): 76 senators — 12 per state, 2 per mainland territory","Government = party/coalition with House of Reps majority; 2nd = Opposition; Cabinet = key decision-making body","Bill → passed by both Houses → Royal Assent by Governor-General → law"]],
+ ["Three levels of government",["Federal: taxation, defence, immigration & citizenship, social security, foreign affairs, trade, airports, postal","State/territory: hospitals & health, schools, roads & railways, police & ambulance, public transport, forestry","Local: local roads, rubbish, parks, libraries, pet control, building permits, food inspection"]],
+ ["Courts, police & laws",["Innocent until proven guilty · right to a lawyer · jury decides guilt, judge decides penalty","Judges & police are independent of government · bribing (or offering to bribe) police is a serious crime","Not knowing the law is no excuse · serious crimes include violence, drugs, fraud, domestic & family violence","Driving: local licence + registered car, seatbelts for all, approved child seats, no hand-held phones, no drink/drug driving"]]
+]},
+{n:4,t:"Australian values ★",s:"You must get every values question right",f:[
+ ["The four foundations",["Australian values are based on FREEDOM, RESPECT, FAIRNESS and EQUALITY OF OPPORTUNITY"]],
+ ["Rule of Law & democracy",["Obey the law at all times — even if no one is watching","Laws apply to everyone, regardless of background or culture","Voting is compulsory — it shows the importance of participating in elections"]],
+ ["Freedoms — within the law",["Peaceful protest is an essential part of democracy","NEVER acceptable to promote violence against a person or group","No one can be forced to join or leave an organisation","Religious laws have NO legal status — Australian law always prevails","Polygamy and forced marriage are illegal (severe penalties, incl. imprisonment)"]],
+ ["Equality",["Two people can marry, including same-sex couples","A woman can get a job ahead of a man if better qualified — it's her right","Violence against a spouse/partner is NEVER acceptable — it's a criminal offence","Divorce is acceptable; either spouse may apply","'Fair go': success from hard work and talents, jobs based on skills & experience"]],
+ ["Respect & community",["Listen to and respect others' views, even when different from your own","Age of sexual consent: 16 or 17 depending on state/territory","Obey lawful police requests · Racism has NO place in Australia (report to police / Human Rights Commission)","Make an effort to learn English · Mateship: help each other in times of need · volunteering is valued","Report suspected serious crimes and child abuse to authorities · cyber abuse is not accepted","Dual citizenship allowed, but loyalty to Australia: follow Australian laws, never undermine Australia's interests or security","Everyone should try to support themselves and their family when able"]]
+]}
+];
+
+/* ---------- Glossary flashcards ---------- */
+const GLOSSARY = [
+["Rule of Law","All people — citizens AND the government, including the Prime Minister — are bound by the law."],
+["Referendum","A vote by all voters on a proposed change to the Australian Constitution. Needs a double majority."],
+["Secret ballot","People vote privately, so no one can pressure or influence how they vote."],
+["Secular","Separate from religion — Australia's government is secular; there is no official religion."],
+["Constitutional monarchy","A country where a king or queen is Head of State, with powers limited by the Constitution."],
+["Coalition","Two or more political parties joining together, usually to form a government or opposition."],
+["Legislative power","The power to make and change laws — held by Parliament."],
+["Executive power","The power to administer laws — ministers and the Governor-General."],
+["Judicial power","The power to interpret and apply laws — the courts."],
+["Electorate","A district of voters who elect a politician to the House of Representatives."],
+["Mateship","Helping and receiving help from others, especially in difficult times."],
+["Fair go","Everyone, regardless of background, gets an equal opportunity to achieve success in life."],
+["First Fleet","The 11 ships that set out from Britain under Captain Arthur Phillip to establish a convict settlement in NSW."],
+["Federation","The union of colonies into one nation (1901), with the colonies retaining certain powers."],
+["Australian Human Rights Commission","Independent commission investigating complaints about discrimination and human rights breaches."],
+["Services Australia","Government agency delivering health, social and welfare payments — Medicare, Centrelink, Child Support."],
+["ATO","Australian Taxation Office — manages the tax and superannuation systems."],
+["Cyber abuse","Using technology to threaten, intimidate, harass or humiliate someone — many forms are illegal."],
+["Forced marriage","A marriage where one or both people did not have a free choice — illegal in Australia."],
+["Volunteer","A person who gives their time to a person or organisation without expecting payment."]
+];
+
+/* ---------- Rendering: study ---------- */
+function renderStudy(){
+  const box = document.getElementById('study-parts');
+  box.innerHTML = STUDY.map((pt,i)=>`
+    <div class="card partcard ${pt.n===4?'p4':''}" onclick="this.classList.toggle('open')">
+      <div class="top">
+        <div class="partnum">${pt.n}</div>
+        <div><h3>${pt.t}</h3><div class="muted">${pt.s}</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="partbody">
+        ${pt.f.map(f=>`<div class="fact"><h4>${f[0]}</h4><ul>${f[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+      </div>
+    </div>`).join('');
+  document.getElementById('flashcards').innerHTML = GLOSSARY.map(g=>`
+    <div class="flash" onclick="this.classList.toggle('flipped')">
+      <div class="flashinner">
+        <div class="fface ffront"><div class="term">${g[0]}</div><div class="hint">Tap to see the meaning</div></div>
+        <div class="fface fback"><div class="term" style="font-size:.95rem;margin-bottom:6px">${g[0]}</div><p>${g[1]}</p></div>
+      </div>
+    </div>`).join('');
+}
+
+/* ---------- Navigation ---------- */
+const TABS = ['home','study','test','progress'];
+function show(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+name).classList.add('active');
+  TABS.forEach(t=>{
+    const b = document.getElementById('tab-'+t);
+    if(b) b.classList.toggle('on', t===name);
+  });
+  window.scrollTo({top:0});
+  if(name==='home') refreshHome();
+  if(name==='progress') refreshProgress();
+}
+
+/* ---------- Quiz engine ---------- */
+let Q = null; // {mode, questions, idx, answers, instant}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function pick(arr,n){ return shuffle(arr).slice(0,n); }
+
+const MODES = {
+  mock:   {label:'Mock test', tag:'Mock test', instant:false},
+  values: {label:'Values drill', tag:'Values ★', instant:true},
+  p1:{label:'Part 1 drill', tag:'Part 1', instant:true},
+  p2:{label:'Part 2 drill', tag:'Part 2', instant:true},
+  p3:{label:'Part 3 drill', tag:'Part 3', instant:true},
+};
+
+function buildQuestions(mode){
+  if(mode==='mock'){
+    const values = pick(BANK.filter(x=>x.p===4),5);
+    const general = pick(BANK.filter(x=>x.p!==4),15);
+    return shuffle(general.concat(values));
+  }
+  if(mode==='values') return pick(BANK.filter(x=>x.p===4),10);
+  const p = Number(mode[1]);
+  return pick(BANK.filter(x=>x.p===p),10);
+}
+
+function startQuiz(mode){
+  Q = { mode, questions: buildQuestions(mode), idx:0, answers:[], instant: MODES[mode].instant };
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-quiz').classList.add('active');
+  TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on', t==='test'));
+  renderQuestion();
+  window.scrollTo({top:0});
+}
+
+function renderQuestion(){
+  const q = Q.questions[Q.idx];
+  document.getElementById('q-count').textContent = `Question ${Q.idx+1} of ${Q.questions.length}`;
+  const tag = document.getElementById('q-tag');
+  tag.textContent = q.p===4 ? 'Values ★' : MODES[Q.mode].tag;
+  tag.className = 'pill' + (q.p===4?' gold':'');
+  document.getElementById('q-bar').style.width = (Q.idx/Q.questions.length*100)+'%';
+  document.getElementById('q-text').textContent = q.q;
+  const box = document.getElementById('q-opts');
+  box.innerHTML = q.o.map((o,i)=>`<button class="opt" onclick="answer(${i})">${o}</button>`).join('');
+  document.getElementById('q-explain').className='explain';
+  document.getElementById('q-next').style.display='none';
+}
+
+function answer(i){
+  const q = Q.questions[Q.idx];
+  if(Q.answers.length > Q.idx) return;
+  Q.answers.push(i);
+  const opts = document.querySelectorAll('#q-opts .opt');
+  opts.forEach(b=>b.disabled=true);
+  if(Q.instant){
+    opts[q.a].classList.add('correct');
+    if(i!==q.a) opts[i].classList.add('wrong');
+    const ex = document.getElementById('q-explain');
+    ex.innerHTML = `<b>${i===q.a?'Correct!':'Not quite.'}</b> ${q.e}`;
+    ex.classList.add('show');
+    const btn = document.getElementById('q-next');
+    btn.textContent = Q.idx===Q.questions.length-1 ? 'See results' : 'Next';
+    btn.style.display='block';
+  } else {
+    opts[i].classList.add('sel');
+    setTimeout(nextQuestion, 250);
+  }
+}
+
+function nextQuestion(){
+  if(Q.idx < Q.questions.length-1){ Q.idx++; renderQuestion(); window.scrollTo({top:0}); }
+  else finishQuiz();
+}
+
+function quitQuiz(){ Q=null; show('test'); }
+function retrySame(){ startQuiz(Q.mode); }
+
+function finishQuiz(){
+  const total = Q.questions.length;
+  let score=0, vC=0, vT=0;
+  const wrong=[];
+  Q.questions.forEach((q,i)=>{
+    const ok = Q.answers[i]===q.a;
+    if(ok) score++;
+    if(q.p===4){ vT++; if(ok) vC++; }
+    if(!ok) wrong.push({q, your:Q.answers[i]});
+  });
+  const isMock = Q.mode==='mock';
+  const passed = isMock ? (score/total>=0.75 && vC===vT) : (vT>0 ? (score/total>=0.75 && vC===vT) : score/total>=0.75);
+
+  // save
+  const hist = store.get('history')||[];
+  hist.unshift({d:Date.now(), m:Q.mode, s:score, t:total, vc:vC, vt:vT, p:passed});
+  store.set('history', hist.slice(0,50));
+
+  // render
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-results').classList.add('active');
+  setRing('ring-score', score/total, `${score}/${total}`);
+  const vbox = document.getElementById('ring-values-box');
+  if(vT>0){ vbox.style.display='block'; setRing('ring-values', vC/vT, `${vC}/${vT}`); }
+  else vbox.style.display='none';
+
+  const v = document.getElementById('verdict');
+  if(isMock){
+    if(passed){ v.className='verdict pass'; v.textContent='PASS — you met 75% and got all values questions right! 🎉'; }
+    else if(vC<vT){ v.className='verdict fail'; v.textContent=`Not yet — a values question was missed (${vC}/${vT}). All values questions must be correct.`; }
+    else { v.className='verdict fail'; v.textContent=`Not yet — ${Math.round(score/total*100)}% overall. You need at least 75%.`; }
+  } else {
+    v.className = 'verdict ' + (score/total>=0.75?'pass':'fail');
+    v.textContent = `You scored ${Math.round(score/total*100)}%` + (score===total?' — perfect! 🌟':'');
+  }
+
+  const rl = document.getElementById('review-list');
+  document.getElementById('review-card').style.display = wrong.length? 'block':'none';
+  rl.innerHTML = wrong.map(w=>`
+    <div class="review-item">
+      <div class="q">${w.q.p===4?'★ ':''}${w.q.q}</div>
+      <div class="ya">Your answer: ${w.q.o[w.your]}</div>
+      <div class="ca">Correct: ${w.q.o[w.q.a]}</div>
+      <div class="muted" style="margin-top:3px">${w.q.e}</div>
+    </div>`).join('');
+  window.scrollTo({top:0});
+}
+
+function setRing(id, frac, label){
+  const c = document.getElementById(id);
+  const circ = 2*Math.PI*46;
+  c.style.strokeDasharray = circ;
+  c.style.strokeDashoffset = circ;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ c.style.strokeDashoffset = circ*(1-frac); }));
+  document.getElementById(id+'-t').textContent = label;
+}
+
+/* ---------- Home & progress ---------- */
+function refreshHome(){
+  const h = store.get('history')||[];
+  const mocks = h.filter(x=>x.m==='mock');
+  document.getElementById('st-attempts').textContent = h.length;
+  document.getElementById('st-best').textContent = mocks.length? Math.max(...mocks.map(x=>Math.round(x.s/x.t*100)))+'%':'–';
+  const vAll = h.filter(x=>x.vt>0);
+  const vc = vAll.reduce((s,x)=>s+x.vc,0), vt = vAll.reduce((s,x)=>s+x.vt,0);
+  document.getElementById('st-values').textContent = vt? Math.round(vc/vt*100)+'%':'–';
+}
+function refreshProgress(){
+  const h = store.get('history')||[];
+  document.getElementById('pg-attempts').textContent = h.length;
+  const mocks = h.filter(x=>x.m==='mock');
+  document.getElementById('pg-best').textContent = mocks.length? Math.max(...mocks.map(x=>Math.round(x.s/x.t*100)))+'%':'–';
+  let streak=0;
+  for(const x of mocks){ if(x.p) streak++; else break; }
+  document.getElementById('pg-streak').textContent = streak;
+  const box = document.getElementById('history');
+  if(!h.length){ box.innerHTML = '<p class="muted">No attempts yet. Your first practice test is one tap away!</p>'; return; }
+  box.innerHTML = h.map(x=>{
+    const d = new Date(x.d);
+    const when = d.toLocaleDateString('en-AU',{day:'numeric',month:'short'}) + ' ' + d.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="hitem">
+      <div><b>${MODES[x.m]?MODES[x.m].label:x.m}</b><div class="muted">${when}${x.vt?` · values ${x.vc}/${x.vt}`:''}</div></div>
+      <div style="text-align:right"><b>${x.s}/${x.t}</b><br><span class="badge ${x.p?'pass':'fail'}">${x.p?'PASS':'RETRY'}</span></div>
+    </div>`;
+  }).join('');
+}
+function clearHistory(){
+  if(confirm('Clear all saved attempts?')){ store.del('history'); refreshProgress(); refreshHome(); }
+}
+
+renderStudy();
+refreshHome();
+</script>
+</body>
+</html>
